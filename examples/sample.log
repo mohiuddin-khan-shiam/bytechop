@@ -1,0 +1,12 @@
+2026-12-27T08:00:01Z INFO  gateway request_id=req-1001 method=GET path=/api/v1/health status=200 latency_ms=2
+2026-12-27T08:00:02Z INFO  gateway request_id=req-1002 method=POST path=/api/v1/events status=202 latency_ms=14
+2026-12-27T08:00:02Z WARN  worker queue_depth=84 message="retry scheduled"
+2026-12-27T08:00:02Z WARN  worker queue_depth=84 message="retry scheduled"
+2026-12-27T08:00:03Z ERROR db pool=primary err="connection timeout"
+2026-12-27T08:00:03Z INFO  gateway request_id=req-1001 method=GET path=/api/v1/health status=200 latency_ms=2
+2026-12-27T08:00:04Z INFO  auth user=svc-ingest action=token_refresh status=ok
+2026-12-27T08:00:05Z ERROR db pool=primary err="connection timeout"
+2026-12-27T08:00:06Z INFO  worker job_id=job-42 status=completed duration_ms=180
+2026-12-27T08:00:07Z INFO  gateway request_id=req-1003 method=GET path=/api/v1/metrics status=200 latency_ms=5
+2026-12-27T08:00:07Z WARN  cache key=session:9f2a event=miss
+2026-12-27T08:00:08Z INFO  gateway request_id=req-1001 method=GET path=/api/v1/health status=200 latency_ms=2

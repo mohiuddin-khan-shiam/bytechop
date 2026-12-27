@@ -1,0 +1,31 @@
+name: Maintenance
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check required documentation files
+        run: |
+          for f in README.md LICENSE PROJECT_IDENTITY.md SECURITY.md CONTRIBUTING.md CHANGELOG.md; do
+            test -f "$f" || { echo "Missing $f"; exit 1; }
+          done
+
+      - name: Verify clean CMake build and CTest suite
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBYTECHOP_WERROR=ON
+          cmake --build build --config Release
+          ctest --test-dir build --output-on-failure -C Release
+
+      - name: Audit for banned C functions
+        run: |
+          ! grep -rnE '\b(gets|strcpy|strcat|sprintf)\s*\(' include/ src/

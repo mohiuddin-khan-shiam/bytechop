@@ -1,0 +1,19 @@
+name: Feature Request
+description: Propose a new mode, flag, or performance improvement for bytechop
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What workflow or problem would this feature improve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the CLI flags, library API, or output format you envision.
+    validations:
+      required: true

@@ -1,0 +1,26 @@
+name: Bug Report
+description: Report a defect, crash, or incorrect output in bytechop
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Clear description of the bug and expected vs actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction Command
+      placeholder: "./bytechop --mode dedup examples/sample.log"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Compiler & OS
+      placeholder: "gcc 13.2.0, Linux x86_64 / Windows MinGW-W64"
+    validations:
+      required: true
